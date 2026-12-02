@@ -150,20 +150,22 @@ html, body {
   text-shadow: 2px 2px 6px #000;
 }
 
-/* YEMEK KARTI - sağ tarafta, dersle aynı stil */
+/* YEMEK KARTI - sağ tarafta, dersle aynı yazı stili */
 #menuCard {
   position: fixed;
   right: clamp(14px, 2vw, 28px);
   top: 50%;
   transform: translateY(-50%);
-  width: clamp(200px, 20vw, 360px);
+  width: clamp(190px, 18vw, 320px);
   display: none;
   text-align: right;
   color: rgba(255,255,255,0.8);
   text-shadow: 2px 2px 6px #000;
-  font-size: clamp(15px, 1vw + 0.9vh, 28px);
+  font-size: clamp(12px, 0.9vw + 0.75vh, 25px);
   font-weight: 500;
   line-height: 1.35;
+  border-right: 2px solid rgba(255,255,255,0.35);
+  padding-right: clamp(10px, 1vw, 16px);
   user-select: none;
   -webkit-user-select: none;
   -moz-user-select: none;
@@ -171,19 +173,32 @@ html, body {
   pointer-events: none;
 }
 
+#menuCard.menu-change {
+  animation: lessonFade 300ms ease;
+}
+
 #menuCard > div {
   white-space: normal;
   overflow-wrap: break-word;
-  padding: clamp(2px, 0.5vh, 6px) 0;
+  padding: clamp(3px, 0.6vh, 8px) 0;
 }
 
-/* Dikey ekranlarda saatle çakışmayı önlemek için kartı alta al */
+#menuCard > div + div {
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+
+/* Dikey ekranlarda kartı alta al, çizgiyi yatay hizala */
 @media (max-aspect-ratio: 1/1) {
   #menuCard {
+    right: auto;
+    left: 50%;
     top: auto;
     bottom: clamp(100px, 16vh, 170px);
-    transform: none;
+    transform: translateX(-50%);
     width: min(60vw, 360px);
+    text-align: center;
+    border-right: none;
+    padding-right: 0;
   }
 }
 </style>
@@ -343,34 +358,34 @@ const teachers = {
    Her ay yeni PDF geldiğinde yalnızca bu bölüm güncellenir. */
 const menu = {
   "2026-12-01": ["YAYLA ÇORBA", "ETLİ PATATES", "TEREYAĞLI ERİŞTE", "İNCİR UYUTMA"],
-  "2026-12-02": ["DOMATES ÇORBA", "AKÇAABAT KÖFTE", "SADE BULGUR PİLAVI", "AYRAN"],
+  "2026-12-02": ["DOMATES ÇORBA", "AKÇAABAT KÖFTE (GARN. SALATA)", "SADE BULGUR PİLAVI", "AYRAN"],
   "2026-12-03": ["SARIÇAM ÇORBA", "ETLİ NOHUT", "TEL ŞEH. PİRİNÇ PİLAVI", "KARIŞIK TURŞU"],
-  "2026-12-04": ["MAHLUTA ÇORBA", "KIYMALI PİDE", "SUPANGLE", "AYRAN"],
+  "2026-12-04": ["MAHLUTA ÇORBA", "KIYMALI PİDE (GARN. SALATA)", "SUPANGLE", "AYRAN"],
 
   "2026-12-07": ["SÜZME MERCİMEK ÇORBA", "ETLİ BEZELYE", "PATATESLİ TEPSİ BÖREĞİ", "LİMONLU CHARLOTTE"],
   "2026-12-08": ["TARHANA ÇORBA", "ÇİN USULÜ TAVUK", "TEREYAĞLI ERİŞTE", "ARJANTİN SALATA"],
   "2026-12-09": ["KÖZ BİBER ÇORBA", "ARNAVUT CİĞERİ", "TEL ŞEH. PİRİNÇ PİLAVI", "AYRAN"],
-  "2026-12-10": ["EZOGELİN ÇORBA", "PİDELİ PARMAK KÖFTE", "BAHARATLI MAKARNA", "MEYVE"],
+  "2026-12-10": ["EZOGELİN ÇORBA", "PİDELİ PARMAK KÖFTE (YOĞ.)", "BAHARATLI MAKARNA", "MEYVE"],
   "2026-12-11": ["MANTAR ÇORBA", "ETLİ KURU FASULYE", "ARPA ŞEH. PİRİNÇ PİLAVI", "CACIK"],
-  "2026-12-12": ["YEŞİL MERCİMEK ÇORBA", "BİBER DOLMA", "PEYNİRLİ TEPSİ BÖREĞİ", "MEYVE SUYU"],
+  "2026-12-12": ["YEŞİL MERCİMEK ÇORBA", "BİBER DOLMA (YOĞ.)", "PEYNİRLİ TEPSİ BÖREĞİ", "MEYVE SUYU"],
 
   "2026-12-14": ["TEL ŞEH. ÇORBA", "ETLİ ANKARA TAVA", "ŞAKŞUKA", "MEYVE SUYU"],
   "2026-12-15": ["SARIÇAM ÇORBA", "ETLİ TAZE FASULYE", "MEYHANE PİLAVI", "GELİN TATLISI"],
   "2026-12-16": ["ÇEŞMİNİGAR ÇORBA", "TAVUKLU HÜNKAR BEĞENDİ", "ŞEHRİYE PİLAVI", "MEYVE"],
   "2026-12-17": ["YOĞURT ÇORBA", "ETLİ NOHUT", "TEL ŞEH. PİRİNÇ PİLAVI", "GÖKKUŞAĞI SALATA"],
-  "2026-12-18": ["MAHLUTA ÇORBA", "ÇÖKERTME KÖFTE", "TEREYAĞLI ERİŞTE", "KABAK TATLISI"],
-  "2026-12-19": ["YAYLA ÇORBA", "TAVUK NUGGET", "PEYN. MAKARNA", "MEYVE"],
+  "2026-12-18": ["MAHLUTA ÇORBA", "ÇÖKERTME KÖFTE (YOĞ.)", "TEREYAĞLI ERİŞTE", "KABAK TATLISI"],
+  "2026-12-19": ["YAYLA ÇORBA", "TAVUK NUGGET (ELMA DİLİM PAT.)", "PEYN. MAKARNA", "MEYVE"],
 
-  "2026-12-21": ["TARHANA ÇORBA", "TAVUK KALÇALI BUT", "TEL ŞEH. PİRİNÇ PİLAVI", "AYRAN"],
-  "2026-12-22": ["TAVUK SUYU ÇORBA", "KIYMALI ISPANAK", "FES. SOSLU MAKARNA", "FINDIKLI KEŞKÜL"],
-  "2026-12-23": ["MANTAR ÇORBA", "HAMBURGER", "ÇİKOLATALI PUDİNG", "AYRAN"],
+  "2026-12-21": ["TARHANA ÇORBA", "TAVUK KALÇALI BUT (GARN.)", "TEL ŞEH. PİRİNÇ PİLAVI", "AYRAN"],
+  "2026-12-22": ["TAVUK SUYU ÇORBA", "KIYMALI ISPANAK (YOĞ.)", "FES. SOSLU MAKARNA", "FINDIKLI KEŞKÜL"],
+  "2026-12-23": ["MANTAR ÇORBA", "HAMBURGER (KETÇ) (ELMA DİLİM PAT.)", "ÇİKOLATALI PUDİNG", "AYRAN"],
   "2026-12-24": ["SÜZME MERCİMEK ÇORBA", "ETLİ KURU FASULYE", "TEL ŞEH. PİRİNÇ PİLAVI", "CACIK"],
   "2026-12-25": ["YOĞURT ÇORBA", "ÇİFTLİK KEBAP", "ŞEHRİYE PİLAVI", "LEZZET SALATA"],
   "2026-12-26": ["DOMATES ÇORBA", "İTALYAN USULÜ TAVUK", "MERC. BULGUR PİLAVI", "ÇERKEZ TATLISI"],
 
   "2026-12-28": ["TUTMAÇ ÇORBA", "MENGEN MUSAKKA", "ARPA ŞEH. PİRİNÇ PİLAVI", "HAŞHAŞ TATLISI"],
   "2026-12-29": ["TARHANA ÇORBA", "LAVAŞLI TAVUK TANTUNİ", "BULGUR PİLAVI", "AYRAN"],
-  "2026-12-30": ["YAYLA ÇORBA", "KADINBUDU KÖFTE", "BAHARATLI MAKARNA", "MEYVE"],
+  "2026-12-30": ["YAYLA ÇORBA", "KADINBUDU KÖFTE (PAT. PÜRE)", "BAHARATLI MAKARNA", "MEYVE"],
   "2026-12-31": ["DOMATES ÇORBA", "ETLİ NOHUT", "TEL ŞEH. PİRİNÇ PİLAVI", "CACIK"]
 };
 
@@ -646,7 +661,8 @@ function dateKey(now) {
     String(now.getDate()).padStart(2, "0");
 }
 
-/* Parantez içindeki ek notları siler, çok uzun satırları anlamlı yerden keser */
+/* Parantez içindeki ek notları siler, başları büyük harf yapar,
+   çok uzun satırları anlamlı yerden keser */
 function cleanMeal(text) {
 
   const noNotes = text
@@ -654,26 +670,36 @@ function cleanMeal(text) {
     .replace(/\s+/g, " ")
     .trim();
 
+  const titled = noNotes
+    .toLocaleLowerCase("tr-TR")
+    .split(" ")
+    .map(word => word.charAt(0).toLocaleUpperCase("tr-TR") + word.slice(1))
+    .join(" ");
+
   const max = 28;
 
-  if (noNotes.length <= max) {
-    return noNotes;
+  if (titled.length <= max) {
+    return titled;
   }
 
-  const cut = noNotes.slice(0, max);
+  const cut = titled.slice(0, max);
   const lastSpace = cut.lastIndexOf(" ");
 
   return (lastSpace > 10 ? cut.slice(0, lastSpace) : cut).trim() + "…";
 }
 
+let lastMenuKey = "";
+
 function updateMenu(now) {
 
   const card = document.getElementById("menuCard");
-  const items = menu[dateKey(now)];
+  const key = dateKey(now);
+  const items = menu[key];
 
   /* Menü yoksa (hafta sonu veya listede olmayan gün) kart tamamen kapanır */
   if (!items || items.length === 0) {
     card.style.display = "none";
+    lastMenuKey = "";
     return;
   }
 
@@ -684,6 +710,17 @@ function updateMenu(now) {
   }
 
   card.style.display = "block";
+
+  if (key !== lastMenuKey) {
+
+    card.classList.remove("menu-change");
+
+    void card.offsetWidth;
+
+    card.classList.add("menu-change");
+
+    lastMenuKey = key;
+  }
 }
 
 function update() {
@@ -733,4 +770,4 @@ document.addEventListener(
 </script>
 
 </body>
-</html> 
+</html>
