@@ -177,13 +177,25 @@ html, body {
   animation: lessonFade 300ms ease;
 }
 
-#menuCard > div {
+#menuTitle {
+  font-size: 0.8em;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.6);
+  padding-bottom: clamp(2px, 0.5vh, 6px);
+}
+
+#menuTitle:empty {
+  display: none;
+}
+
+#menuCard .line {
   white-space: normal;
   overflow-wrap: break-word;
   padding: clamp(3px, 0.6vh, 8px) 0;
 }
 
-#menuCard > div + div {
+#menuCard .line + .line {
   border-top: 1px solid rgba(255,255,255,0.12);
 }
 
@@ -221,10 +233,11 @@ html, body {
 </div>
 
 <div id="menuCard">
-  <div></div>
-  <div></div>
-  <div></div>
-  <div></div>
+  <div id="menuTitle"></div>
+  <div class="line"></div>
+  <div class="line"></div>
+  <div class="line"></div>
+  <div class="line"></div>
 </div>
 
 <div id="footer">Aso Teknik Koleji • ÖTB</div>
@@ -653,12 +666,30 @@ function updateLesson(now) {
 
 /* YEMEK KARTI YARDIMCILARI */
 
-function dateKey(now) {
-  return now.getFullYear() +
+function dateKey(date) {
+  return date.getFullYear() +
     "-" +
-    String(now.getMonth() + 1).padStart(2, "0") +
+    String(date.getMonth() + 1).padStart(2, "0") +
     "-" +
-    String(now.getDate()).padStart(2, "0");
+    String(date.getDate()).padStart(2, "0");
+}
+
+/* Saat 13:30'dan sonra sonraki günün menüsü gösterilir */
+function menuTarget(now) {
+
+  const currentMinutes =
+    now.getHours() * 60 +
+    now.getMinutes();
+
+  const target = new Date(now);
+
+  if (currentMinutes >= 13 * 60 + 30) {
+    target.setDate(target.getDate() + 1);
+
+    return { date: target, label: "YARIN" };
+  }
+
+  return { date: target, label: "" };
 }
 
 /* Parantez içindeki ek notları siler, başları büyük harf yapar,
@@ -693,7 +724,9 @@ let lastMenuKey = "";
 function updateMenu(now) {
 
   const card = document.getElementById("menuCard");
-  const key = dateKey(now);
+  const title = document.getElementById("menuTitle");
+  const target = menuTarget(now);
+  const key = dateKey(target.date);
   const items = menu[key];
 
   /* Menü yoksa (hafta sonu veya listede olmayan gün) kart tamamen kapanır */
@@ -703,7 +736,9 @@ function updateMenu(now) {
     return;
   }
 
-  const lines = card.children;
+  title.textContent = target.label;
+
+  const lines = card.querySelectorAll(".line");
 
   for (let i = 0; i < lines.length; i++) {
     lines[i].textContent = items[i] ? cleanMeal(items[i]) : "";
@@ -711,7 +746,9 @@ function updateMenu(now) {
 
   card.style.display = "block";
 
-  if (key !== lastMenuKey) {
+  const stateKey = key + "|" + target.label;
+
+  if (stateKey !== lastMenuKey) {
 
     card.classList.remove("menu-change");
 
@@ -719,7 +756,7 @@ function updateMenu(now) {
 
     card.classList.add("menu-change");
 
-    lastMenuKey = key;
+    lastMenuKey = stateKey;
   }
 }
 
