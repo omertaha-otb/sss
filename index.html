@@ -674,18 +674,42 @@ function dateKey(date) {
     String(date.getDate()).padStart(2, "0");
 }
 
-/* Saat 13:30'dan sonra sonraki günün menüsü gösterilir */
+/* Hangi günün menüsünün gösterileceğini belirler:
+   - Pazar: bütün gün yarın (pazartesi), etiket YARIN
+   - Cumartesi: bütün gün pazartesi, etiket PAZARTESİ
+   - Cuma 13:30 sonrası: pazartesi, etiket PAZARTESİ
+   - Pzt-Prş 13:30 sonrası: yarın, etiket YARIN
+   - Diğer durumlarda bugünün menüsü, etiket yok */
 function menuTarget(now) {
+
+  const day = now.getDay();
 
   const currentMinutes =
     now.getHours() * 60 +
     now.getMinutes();
 
+  const afterLunch =
+    currentMinutes >= 13 * 60 + 30;
+
   const target = new Date(now);
 
-  if (currentMinutes >= 13 * 60 + 30) {
+  if (day === 0) {
     target.setDate(target.getDate() + 1);
+    return { date: target, label: "YARIN" };
+  }
 
+  if (day === 6) {
+    target.setDate(target.getDate() + 2);
+    return { date: target, label: "PAZARTESİ" };
+  }
+
+  if (day === 5 && afterLunch) {
+    target.setDate(target.getDate() + 3);
+    return { date: target, label: "PAZARTESİ" };
+  }
+
+  if (afterLunch) {
+    target.setDate(target.getDate() + 1);
     return { date: target, label: "YARIN" };
   }
 
