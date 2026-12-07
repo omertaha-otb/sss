@@ -245,15 +245,15 @@ html, body {
 <script>
 const schedule = {
 
-  /* PAZARTESİ */
+  /* PAZARTESİ - PERŞEMBE */
   1: [
     ["09:00","09:40","İNGİLİZCE"],
     ["09:50","10:30","İNGİLİZCE"],
     ["10:40","11:20","BEDEN EĞİTİMİ"],
-    ["11:30","12:10","BEDEN EĞİTİMİ"],
-    ["12:50","13:30","DİN KÜLTÜRÜ"],
-    ["13:35","14:15","ALMANCA"],
-    ["14:20","15:00","ALMANCA"],
+    ["11:25","12:05","BEDEN EĞİTİMİ"],
+    ["12:45","13:25","DİN KÜLTÜRÜ"],
+    ["13:30","14:10","ALMANCA"],
+    ["14:15","14:55","ALMANCA"],
     ["15:05","15:45","MATEMATİK"],
     ["15:50","16:30","MATEMATİK"]
   ],
@@ -263,10 +263,10 @@ const schedule = {
     ["09:00","09:40","ATÖLYE"],
     ["09:50","10:30","ATÖLYE"],
     ["10:40","11:20","ATÖLYE"],
-    ["11:30","12:10","ATÖLYE"],
-    ["12:50","13:30","ATÖLYE"],
-    ["13:35","14:15","ATÖLYE"],
-    ["14:20","15:00","ATÖLYE"],
+    ["11:25","12:05","ATÖLYE"],
+    ["12:45","13:25","ATÖLYE"],
+    ["13:30","14:10","ATÖLYE"],
+    ["14:15","14:55","ATÖLYE"],
     ["15:05","15:45","ATÖLYE"],
     ["15:50","16:30","SANAT EĞİTİMİ"]
   ],
@@ -276,10 +276,10 @@ const schedule = {
     ["09:00","09:40","KİMYA"],
     ["09:50","10:30","KİMYA"],
     ["10:40","11:20","EDEBİYAT"],
-    ["11:30","12:10","EDEBİYAT"],
-    ["12:50","13:30","SENSÖRLER"],
-    ["13:35","14:15","SENSÖRLER"],
-    ["14:20","15:00","FİZİK"],
+    ["11:25","12:05","EDEBİYAT"],
+    ["12:45","13:25","SENSÖRLER"],
+    ["13:30","14:10","SENSÖRLER"],
+    ["14:15","14:55","FİZİK"],
     ["15:05","15:45","FİZİK"],
     ["15:50","16:30","FELSEFE"]
   ],
@@ -289,10 +289,10 @@ const schedule = {
     ["09:00","09:40","MODELLEME VE MONTAJ"],
     ["09:50","10:30","MODELLEME VE MONTAJ"],
     ["10:40","11:20","BİYOLOJİ"],
-    ["11:30","12:10","BİYOLOJİ"],
-    ["12:50","13:30","MATEMATİK"],
-    ["13:35","14:15","MATEMATİK"],
-    ["14:20","15:00","DİN KÜLTÜRÜ"],
+    ["11:25","12:05","BİYOLOJİ"],
+    ["12:45","13:25","MATEMATİK"],
+    ["13:30","14:10","MATEMATİK"],
+    ["14:15","14:55","DİN KÜLTÜRÜ"],
     ["15:05","15:45","COĞRAFYA"],
     ["15:50","16:30","COĞRAFYA"]
   ],
@@ -301,11 +301,11 @@ const schedule = {
   5: [
     ["09:00","09:40","TARİH"],
     ["09:50","10:30","TARİH"],
-    ["10:40","11:20","MATEMATİK"],
-    ["11:30","12:10","İNGİLİZCE"],
-    ["12:15","12:50","İNGİLİZCE"],
-    ["13:35","14:15","FELSEFE"],
-    ["14:20","15:00","EDEBİYAT"],
+    ["10:35","11:15","MATEMATİK"],
+    ["11:20","11:55","İNGİLİZCE"],
+    ["12:00","12:35","İNGİLİZCE"],
+    ["13:30","14:10","FELSEFE"],
+    ["14:15","14:55","EDEBİYAT"],
     ["15:05","15:45","EDEBİYAT"],
     ["15:50","16:30","REHBERLİK VE YÖNLENDİRME"]
   ]
@@ -527,12 +527,12 @@ function updateLesson(now) {
 
   const lessons = schedule[day];
 
-  /* CUMA ÖĞLE ARASI */
+  /* CUMA ÖĞLE ARASI (12:35 - 13:30) */
 
   if (
     day === 5 &&
-    currentMinutes >= 12 * 60 + 50 &&
-    currentMinutes < 13 * 60 + 35
+    currentMinutes >= 12 * 60 + 35 &&
+    currentMinutes < 13 * 60 + 30
   ) {
 
     const nowTotal =
@@ -540,7 +540,7 @@ function updateLesson(now) {
       currentSeconds;
 
     const lunchEnd =
-      (13 * 60 + 35) * 60;
+      (13 * 60 + 30) * 60;
 
     setLessonInfo(
       "ÖĞLE ARASI",
@@ -553,13 +553,13 @@ function updateLesson(now) {
     return;
   }
 
-  /* PAZARTESİ-PERŞEMBE ÖĞLE ARASI */
+  /* PAZARTESİ-PERŞEMBE ÖĞLE ARASI (12:05 - 12:45) */
 
   if (
     day >= 1 &&
     day <= 4 &&
-    currentMinutes >= 12 * 60 + 10 &&
-    currentMinutes < 12 * 60 + 50
+    currentMinutes >= 12 * 60 + 5 &&
+    currentMinutes < 12 * 60 + 45
   ) {
 
     const nowTotal =
@@ -567,7 +567,7 @@ function updateLesson(now) {
       currentSeconds;
 
     const lunchEnd =
-      (12 * 60 + 50) * 60;
+      (12 * 60 + 45) * 60;
 
     setLessonInfo(
       "ÖĞLE ARASI",
