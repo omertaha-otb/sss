@@ -150,6 +150,39 @@ html, body {
   text-shadow: 2px 2px 6px #000;
 }
 
+/* DOĞUM GÜNÜ VE ÖZEL GÜNLER - üst orta */
+#notices {
+  position: fixed;
+  left: 50%;
+  top: clamp(8px, 3vh, 36px);
+  transform: translateX(-50%);
+  width: min(92vw, 700px);
+  text-align: center;
+  color: rgba(255,255,255,0.85);
+  text-shadow: 2px 2px 6px #000;
+  font-size: clamp(12px, 0.9vw + 0.75vh, 25px);
+  font-weight: 500;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+
+/* DERS / TENEFFÜS ÇUBUĞU - görev çubuğu yüksekliğinde yukarıda */
+#progress {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 40px;
+  height: 3px;
+  display: none;
+  background: rgba(255,255,255,0.08);
+}
+
+#progressFill {
+  width: 0;
+  height: 100%;
+  background: rgba(255,255,255,0.35);
+}
+
 /* YEMEK KARTI - sağ tarafta, dersle aynı yazı stili */
 #menuCard {
   position: fixed;
@@ -218,6 +251,8 @@ html, body {
 
 <body>
 
+<div id="notices"></div>
+
 <div id="main">
   <div id="clockArea">
     <div id="clock"></div>
@@ -240,7 +275,9 @@ html, body {
   <div class="line"></div>
 </div>
 
-<div id="footer">Aso Teknik Koleji • ÖTB</div>
+<div id="footer">ÖTB</div>
+
+<div id="progress"><div id="progressFill"></div></div>
 
 <script>
 const schedule = {
@@ -312,57 +349,23 @@ const schedule = {
 };
 
 const teachers = {
-
-  "İNGİLİZCE":
-    "Gülçin Coşkun Uysal",
-
-  "BEDEN EĞİTİMİ":
-    "Ertuğ Tarhan",
-
-  "DİN KÜLTÜRÜ":
-    "Mücahit Bulut",
-
-  "ALMANCA":
-    "Ayşe Kıymaz",
-
-  "MATEMATİK":
-    "Volkan Öztürk",
-
-  "ATÖLYE":
-    "İdris Kahriman / Recep Çetin",
-
-  "SANAT EĞİTİMİ":
-    "Emre Ağaçtan / Süleyman Altıntaş",
-
-  "KİMYA":
-    "Murat Kobalas",
-
-  "EDEBİYAT":
-    "Elçin Manco Çınar",
-
-  "SENSÖRLER":
-    "İnan Şahin / Recep Çetin",
-
-  "FİZİK":
-    "Özgür Yayla",
-
-  "FELSEFE":
-    "Aysun Özdemir",
-
-  "MODELLEME VE MONTAJ":
-    "Ahmet Tolunay Işık",
-
-  "BİYOLOJİ":
-    "Neslihan Kurt",
-
-  "COĞRAFYA":
-    "Halil İbrahim Yaman",
-
-  "TARİH":
-    "Kubilay Özyurt",
-
-  "REHBERLİK VE YÖNLENDİRME":
-    "Volkan Öztürk"
+  "İNGİLİZCE": "Gülçin Coşkun Uysal",
+  "BEDEN EĞİTİMİ": "Ertuğ Tarhan",
+  "DİN KÜLTÜRÜ": "Mücahit Bulut",
+  "ALMANCA": "Ayşe Kıymaz",
+  "MATEMATİK": "Volkan Öztürk",
+  "ATÖLYE": "İdris Kahriman / Recep Çetin",
+  "SANAT EĞİTİMİ": "Emre Ağaçtan / Süleyman Altıntaş",
+  "KİMYA": "Murat Kobalas",
+  "EDEBİYAT": "Elçin Manco Çınar",
+  "SENSÖRLER": "İnan Şahin / Recep Çetin",
+  "FİZİK": "Özgür Yayla",
+  "FELSEFE": "Aysun Özdemir",
+  "MODELLEME VE MONTAJ": "Ahmet Tolunay Işık",
+  "BİYOLOJİ": "Neslihan Kurt",
+  "COĞRAFYA": "Halil İbrahim Yaman",
+  "TARİH": "Kubilay Özyurt",
+  "REHBERLİK VE YÖNLENDİRME": "Volkan Öztürk"
 };
 
 /* AYLIK YEMEK MENÜSÜ
@@ -402,29 +405,76 @@ const menu = {
   "2026-12-31": ["DOMATES ÇORBA", "ETLİ NOHUT", "TEL ŞEH. PİRİNÇ PİLAVI", "CACIK"]
 };
 
+/* DOĞUM GÜNLERİ  (Anahtar: "AA-GG", yıl önemsiz) */
+const birthdays = {
+  "01-01": ["Tibet", "Betül"],
+  "01-04": ["Volkan Hoca"],
+  "01-19": ["Selim"],
+  "04-04": ["Yusuf"],
+  "04-16": ["Hacı"],
+  "04-23": ["Elif"],
+  "04-28": ["Mete"],
+  "05-24": ["Asya"],
+  "06-09": ["Alper"],
+  "06-20": ["Nida"],
+  "06-21": ["Gülçin Hoca"],
+  "07-06": ["Kuzey"],
+  "07-25": ["Enes"],
+  "08-06": ["Nurbanu"],
+  "08-15": ["Ömer"],
+  "08-16": ["Elçin Hoca"],
+  "11-08": ["Vedat"],
+  "12-05": ["Arda"]
+};
+
+/* HER YIL AYNI GÜNE DENK GELEN ÖZEL GÜNLER ("AA-GG") */
+const yearlyDays = {
+  "01-01": ["Yeni yılınız kutlu olsun!"],
+  "03-08": ["8 Mart Dünya Kadınlar Günü"],
+  "03-12": ["İstiklal Marşı'nın Kabulü"],
+  "03-14": ["14 Mart Tıp Bayramı"],
+  "03-18": ["18 Mart Çanakkale Zaferi ve Şehitleri Anma Günü"],
+  "04-23": ["23 Nisan Ulusal Egemenlik ve Çocuk Bayramı"],
+  "05-01": ["1 Mayıs Emek ve Dayanışma Günü"],
+  "05-19": ["19 Mayıs Atatürk'ü Anma, Gençlik ve Spor Bayramı"],
+  "06-05": ["Dünya Çevre Günü"],
+  "07-15": ["15 Temmuz Demokrasi ve Millî Birlik Günü"],
+  "08-30": ["30 Ağustos Zafer Bayramı"],
+  "09-19": ["Gaziler Günü"],
+  "10-29": ["29 Ekim Cumhuriyet Bayramı"],
+  "11-10": ["10 Kasım Atatürk'ü Anma Günü"],
+  "11-24": ["24 Kasım Öğretmenler Günü"],
+  "12-03": ["Dünya Engelliler Günü"]
+};
+
+/* DİNİ GÜNLER (Diyanet 2027 takvimi) - her yıl yeni tarihler eklenmeli.
+   Kandiller, akşamında idrak edildiği gün gösterilir. */
+const religiousDays = {
+  "2027-01-04": ["Miraç Kandili"],
+  "2027-01-22": ["Berat Kandili"],
+  "2027-02-08": ["Ramazan ayının ilk günü"],
+  "2027-03-05": ["Kadir Gecesi"],
+  "2027-03-08": ["Ramazan Bayramı Arifesi"],
+  "2027-03-09": ["Ramazan Bayramı (1. Gün)"],
+  "2027-03-10": ["Ramazan Bayramı (2. Gün)"],
+  "2027-03-11": ["Ramazan Bayramı (3. Gün)"],
+  "2027-05-15": ["Kurban Bayramı Arifesi"],
+  "2027-05-16": ["Kurban Bayramı (1. Gün)"],
+  "2027-05-17": ["Kurban Bayramı (2. Gün)"],
+  "2027-05-18": ["Kurban Bayramı (3. Gün)"],
+  "2027-05-19": ["Kurban Bayramı (4. Gün)"],
+  "2027-08-13": ["Mevlid Kandili"],
+  "2027-12-02": ["Regaib Kandili"],
+  "2027-12-24": ["Miraç Kandili"]
+};
+
 const days = [
-  "PAZAR",
-  "PAZARTESİ",
-  "SALI",
-  "ÇARŞAMBA",
-  "PERŞEMBE",
-  "CUMA",
-  "CUMARTESİ"
+  "PAZAR", "PAZARTESİ", "SALI", "ÇARŞAMBA", "PERŞEMBE", "CUMA", "CUMARTESİ"
 ];
 
 const months = [
-  "OCAK",
-  "ŞUBAT",
-  "MART",
-  "NİSAN",
-  "MAYIS",
-  "HAZİRAN",
-  "TEMMUZ",
-  "AĞUSTOS",
-  "EYLÜL",
-  "EKİM",
-  "KASIM",
-  "ARALIK"
+  "OCAK", "ŞUBAT", "MART", "NİSAN", "MAYIS", "HAZİRAN",
+  "TEMMUZ", "AĞUSTOS", "EYLÜL", "EKİM", "KASIM", "ARALIK"
 ];
 
 function toMinutes(value) {
@@ -664,6 +714,44 @@ function updateLesson(now) {
   );
 }
 
+/* DERS / TENEFFÜS / ÖĞLE ARASI ÇUBUĞU */
+function updateProgress(now) {
+
+  const bar = document.getElementById("progress");
+  const fill = document.getElementById("progressFill");
+  const lessons = schedule[now.getDay()];
+
+  const seconds =
+    now.getHours() * 3600 +
+    now.getMinutes() * 60 +
+    now.getSeconds();
+
+  if (lessons) {
+
+    /* Tüm başlangıç ve bitiş saatleri: her aralık bir ders veya aradır */
+    const points = [];
+
+    lessons.forEach(l => {
+      points.push(toMinutes(l[0]) * 60, toMinutes(l[1]) * 60);
+    });
+
+    for (let i = 0; i < points.length - 1; i++) {
+
+      if (seconds >= points[i] && seconds < points[i + 1]) {
+
+        const ratio =
+          (seconds - points[i]) / (points[i + 1] - points[i]);
+
+        bar.style.display = "block";
+        fill.style.width = (ratio * 100) + "%";
+        return;
+      }
+    }
+  }
+
+  bar.style.display = "none";
+}
+
 /* YEMEK KARTI YARDIMCILARI */
 
 function dateKey(date) {
@@ -674,11 +762,127 @@ function dateKey(date) {
     String(date.getDate()).padStart(2, "0");
 }
 
+/* İsme uygun iyelik eki: Tibet'in, Asya'nın, Yusuf'un, Betül'ün, Mete'nin */
+function possessive(name) {
+
+  const lower = name.toLocaleLowerCase("tr-TR");
+  const vowels = lower.match(/[aeıioöuü]/g);
+  const last = vowels ? vowels[vowels.length - 1] : "e";
+
+  const suffixVowel = {
+    a: "ı", "ı": "ı",
+    e: "i", i: "i",
+    o: "u", u: "u",
+    "ö": "ü", "ü": "ü"
+  }[last];
+
+  const buffer = /[aeıioöuü]$/.test(lower) ? "n" : "";
+
+  return name + "'" + buffer + suffixVowel + "n";
+}
+
+/* Bugün ve yarın için gösterilecek satırlar */
+function noticeLines(now) {
+
+  const today = dateKey(now);
+  const tomorrowDate = new Date(now);
+  tomorrowDate.setDate(tomorrowDate.getDate() + 1);
+  const tomorrow = dateKey(tomorrowDate);
+
+  const lines = [];
+
+  /* Özel günler yalnızca gününde */
+  lines.push(...(yearlyDays[today.slice(5)] || []));
+  lines.push(...(religiousDays[today] || []));
+
+  const month = now.getMonth();
+  const date = now.getDate();
+
+  if (now.getDay() === 0 && month === 4 && date >= 8 && date <= 14) {
+    lines.push("Anneler Günü");
+  }
+
+  if (now.getDay() === 0 && month === 5 && date >= 15 && date <= 21) {
+    lines.push("Babalar Günü");
+  }
+
+  /* Doğum günleri bugün ve yarın */
+  (birthdays[today.slice(5)] || []).forEach(name => {
+    lines.push("Bugün " + possessive(name) + " doğum günü.");
+  });
+
+  (birthdays[tomorrow.slice(5)] || []).forEach(name => {
+    lines.push("Yarın " + possessive(name) + " doğum günü.");
+  });
+
+  return lines;
+}
+
+let lastNoticeState = "";
+
+/* Yazılar saate veya yemek kartına değecekse boyutu küçültür */
+function updateNotices(now) {
+
+  const box = document.getElementById("notices");
+  const card = document.getElementById("menuCard");
+  const lines = noticeLines(now);
+
+  const state = [
+    lines.join("|"),
+    window.innerWidth,
+    window.innerHeight,
+    card.style.display,
+    card.offsetHeight
+  ].join("#");
+
+  if (state === lastNoticeState) {
+    return;
+  }
+
+  lastNoticeState = state;
+
+  box.textContent = "";
+
+  lines.forEach(text => {
+    const row = document.createElement("div");
+    row.textContent = text;
+    box.appendChild(row);
+  });
+
+  box.style.fontSize = "";
+
+  if (lines.length === 0) {
+    return;
+  }
+
+  let limit =
+    document.getElementById("clock").getBoundingClientRect().top - 8;
+
+  if (card.style.display === "block") {
+
+    const c = card.getBoundingClientRect();
+    const b = box.getBoundingClientRect();
+
+    if (c.left < b.right && c.right > b.left) {
+      limit = Math.min(limit, c.top - 8);
+    }
+  }
+
+  let size = parseFloat(getComputedStyle(box).fontSize);
+
+  while (size > 8 && box.getBoundingClientRect().bottom > limit) {
+    size -= 0.5;
+    box.style.fontSize = size + "px";
+  }
+}
+
 /* Hangi günün menüsünün gösterileceğini belirler:
+   Değişim saati öğle arası bitmeden 10 dk önce:
+   Pzt-Prş 12:35, Cuma 13:20
    - Pazar: bütün gün yarın (pazartesi), etiket YARIN
    - Cumartesi: bütün gün pazartesi, etiket PAZARTESİ
-   - Cuma 13:30 sonrası: pazartesi, etiket PAZARTESİ
-   - Pzt-Prş 13:30 sonrası: yarın, etiket YARIN
+   - Cuma 13:20 sonrası: pazartesi, etiket PAZARTESİ
+   - Pzt-Prş 12:35 sonrası: yarın, etiket YARIN
    - Diğer durumlarda bugünün menüsü, etiket yok */
 function menuTarget(now) {
 
@@ -688,8 +892,11 @@ function menuTarget(now) {
     now.getHours() * 60 +
     now.getMinutes();
 
-  const afterLunch =
-    currentMinutes >= 13 * 60 + 30;
+  const switchTime =
+    day === 5 ? 13 * 60 + 20 : 12 * 60 + 35;
+
+  const afterSwitch =
+    currentMinutes >= switchTime;
 
   const target = new Date(now);
 
@@ -703,12 +910,12 @@ function menuTarget(now) {
     return { date: target, label: "PAZARTESİ" };
   }
 
-  if (day === 5 && afterLunch) {
+  if (day === 5 && afterSwitch) {
     target.setDate(target.getDate() + 3);
     return { date: target, label: "PAZARTESİ" };
   }
 
-  if (afterLunch) {
+  if (afterSwitch) {
     target.setDate(target.getDate() + 1);
     return { date: target, label: "YARIN" };
   }
@@ -790,44 +997,22 @@ function update() {
 
   updateClockAndDate(now);
   updateLesson(now);
+  updateProgress(now);
   updateMenu(now);
+  updateNotices(now);
 }
 
 update();
 
 setInterval(update, 1000);
 
+window.addEventListener("resize", update);
+
 /* ETKİLEŞİMİ ENGELLE */
 
-document.addEventListener(
-  "contextmenu",
-  e => e.preventDefault(),
-  true
-);
-
-document.addEventListener(
-  "selectstart",
-  e => e.preventDefault(),
-  true
-);
-
-document.addEventListener(
-  "dragstart",
-  e => e.preventDefault(),
-  true
-);
-
-document.addEventListener(
-  "copy",
-  e => e.preventDefault(),
-  true
-);
-
-document.addEventListener(
-  "cut",
-  e => e.preventDefault(),
-  true
-);
+["contextmenu", "selectstart", "dragstart", "copy", "cut"].forEach(type => {
+  document.addEventListener(type, e => e.preventDefault(), true);
+});
 </script>
 
 </body>
