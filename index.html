@@ -5,317 +5,67 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Atık Saat By Ömer Taha BATTAL</title>
-
 <style>
 * { box-sizing: border-box; }
-
-html, body {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  height: 100%;
-  min-width: 0;
-  min-height: 0;
-  overflow: hidden;
-  background: #000;
-  font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-  user-select: none;
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-  pointer-events: none;
-}
-
-#main {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  overflow: hidden;
-}
-
-#clockArea {
-  width: 100%;
-  max-width: 100%;
-  padding: 0 clamp(12px, 3vw, 40px);
-  text-align: center;
-  overflow: hidden;
-}
-
-#clock {
-  color: #fff;
-  font-size: clamp(56px, 6vw + 7vh, 260px);
-  line-height: 1;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-  text-shadow: 3px 3px 12px #000;
-  font-variant-numeric: tabular-nums;
-}
-
-#dayDate {
-  margin-top: clamp(6px, 1vh, 16px);
-  color: #fff;
-  font-size: clamp(16px, 1.3vw + 1.1vh, 32px);
-  line-height: 1.1;
-  font-weight: 700;
-  letter-spacing: 2px;
-  white-space: nowrap;
-  text-shadow: 2px 2px 6px #000;
-  font-variant-numeric: tabular-nums;
-}
-
-#lessonInfo {
-  position: fixed;
-  left: 50%;
-  bottom: clamp(56px, 7vh, 110px);
-  transform: translateX(-50%);
-  width: min(92vw, 900px);
-  max-width: calc(100vw - 40px);
-  text-align: center;
-  color: rgba(255,255,255,0.8);
-  text-shadow: 2px 2px 6px #000;
-  overflow: hidden;
-}
-
-#lessonInfo.lesson-change,
-#menuCard.menu-change {
-  animation: lessonFade 300ms ease;
-}
-
-@keyframes lessonFade {
-  0% { opacity: 0.35; }
-  100% { opacity: 1; }
-}
-
-#status, #lesson, #teacher, #remaining {
-  display: block;
-  width: 100%;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-#status {
-  font-size: clamp(13px, 0.85vw + 0.75vh, 24px);
-  line-height: 1.2;
-  font-weight: 700;
-  letter-spacing: 2px;
-}
-
-#lesson {
-  margin-top: clamp(3px, 0.5vh, 8px);
-  font-size: clamp(15px, 1vw + 0.9vh, 28px);
-  line-height: 1.2;
-  font-weight: 500;
-}
-
-#teacher {
-  margin-top: clamp(2px, 0.35vh, 5px);
-  color: rgba(255,255,255,0.55);
-  font-size: clamp(11px, 0.65vw + 0.55vh, 18px);
-  line-height: 1.15;
-  font-weight: 400;
-}
-
-#remaining {
-  margin-top: clamp(2px, 0.4vh, 6px);
-  color: rgba(255,255,255,0.6);
-  font-size: clamp(13px, 0.8vw + 0.65vh, 22px);
-  line-height: 1.2;
-  font-variant-numeric: tabular-nums;
-}
-
-#footer {
-  position: fixed;
-  right: clamp(14px, 2vw, 28px);
-  bottom: clamp(56px, 6vh, 90px);
-  color: #fff;
-  font-size: clamp(12px, 0.8vw + 0.6vh, 20px);
-  line-height: 1.1;
-  font-weight: 700;
-  white-space: nowrap;
-  text-shadow: 2px 2px 6px #000;
-}
-
-#notices {
-  position: fixed;
-  left: 50%;
-  top: clamp(8px, 3vh, 36px);
-  transform: translateX(-50%);
-  width: min(92vw, 700px);
-  text-align: center;
-  color: rgba(255,255,255,0.85);
-  text-shadow: 2px 2px 6px #000;
-  font-size: clamp(12px, 0.9vw + 0.75vh, 20px);
-  font-weight: 500;
-  line-height: 1.35;
-  overflow-wrap: break-word;
-}
-
-#progress {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 40px;
-  height: 3px;
-  display: none;
-  background: rgba(255,255,255,0.08);
-}
-
-#progressFill {
-  width: 0;
-  height: 100%;
-  background: rgba(255,255,255,0.35);
-}
-
-#menuCard {
-  position: fixed;
-  right: clamp(14px, 2vw, 28px);
-  top: 50%;
-  transform: translateY(-50%);
-  width: clamp(190px, 18vw, 320px);
-  display: none;
-  text-align: right;
-  color: rgba(255,255,255,0.8);
-  text-shadow: 2px 2px 6px #000;
-  font-size: calc(clamp(12px, 0.9vw + 0.75vh, 25px) - 6.67px);
-  font-weight: 500;
-  line-height: 1.35;
-  border-right: 2px solid rgba(255,255,255,0.35);
-  padding-right: clamp(10px, 1vw, 16px);
-  user-select: none;
-  -webkit-user-select: none;
-  pointer-events: none;
-}
-
-#menuTitle {
-  font-size: 0.8em;
-  font-weight: 700;
-  letter-spacing: 2px;
-  color: rgba(255,255,255,0.6);
-  padding-bottom: clamp(2px, 0.5vh, 6px);
-}
-
-#menuTitle:empty { display: none; }
-
-#menuCard .line {
-  white-space: normal;
-  overflow-wrap: break-word;
-  padding: clamp(3px, 0.6vh, 8px) 0;
-}
-
-#menuCard .line + .line {
-  border-top: 1px solid rgba(255,255,255,0.12);
-}
-
+html, body { margin:0; padding:0; width:100%; height:100%; min-width:0; min-height:0; overflow:hidden; background:#000; font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif; user-select:none; -webkit-user-select:none; -moz-user-select:none; -ms-user-select:none; pointer-events:none; }
+#main { position:fixed; inset:0; width:100%; height:100%; display:flex; justify-content:center; align-items:center; text-align:center; overflow:hidden; }
+#clockArea { width:100%; max-width:100%; padding:0 clamp(12px,3vw,40px); text-align:center; overflow:hidden; }
+#clock { color:#fff; font-size:clamp(56px,6vw + 7vh,260px); line-height:1; font-weight:500; letter-spacing:0.02em; white-space:nowrap; text-shadow:3px 3px 12px #000; font-variant-numeric:tabular-nums; }
+#dayDate { margin-top:clamp(6px,1vh,16px); color:#fff; font-size:clamp(16px,1.3vw + 1.1vh,32px); line-height:1.1; font-weight:700; letter-spacing:2px; white-space:nowrap; text-shadow:2px 2px 6px #000; font-variant-numeric:tabular-nums; }
+#lessonInfo { position:fixed; left:50%; bottom:clamp(56px,7vh,110px); transform:translateX(-50%); width:min(92vw,900px); max-width:calc(100vw - 40px); text-align:center; color:rgba(255,255,255,0.8); text-shadow:2px 2px 6px #000; overflow:hidden; }
+#lessonInfo.lesson-change, #menuCard.menu-change { animation:lessonFade 300ms ease; }
+@keyframes lessonFade { 0% { opacity:0.35; } 100% { opacity:1; } }
+#status, #lesson, #teacher, #remaining { display:block; width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#status { font-size:clamp(13px,0.85vw + 0.75vh,24px); line-height:1.2; font-weight:700; letter-spacing:2px; }
+#lesson { margin-top:clamp(3px,0.5vh,8px); font-size:clamp(15px,1vw + 0.9vh,28px); line-height:1.2; font-weight:500; }
+#teacher { margin-top:clamp(2px,0.35vh,5px); color:rgba(255,255,255,0.55); font-size:clamp(11px,0.65vw + 0.55vh,18px); line-height:1.15; font-weight:400; }
+#remaining { margin-top:clamp(2px,0.4vh,6px); color:rgba(255,255,255,0.6); font-size:clamp(13px,0.8vw + 0.65vh,22px); line-height:1.2; font-variant-numeric:tabular-nums; }
+#footer { position:fixed; right:clamp(14px,2vw,28px); bottom:clamp(56px,6vh,90px); color:#fff; font-size:clamp(12px,0.8vw + 0.6vh,20px); line-height:1.1; font-weight:700; white-space:nowrap; text-shadow:2px 2px 6px #000; }
+#notices { position:fixed; left:50%; top:clamp(8px,3vh,36px); transform:translateX(-50%); width:min(92vw,700px); text-align:center; color:rgba(255,255,255,0.85); text-shadow:2px 2px 6px #000; font-size:clamp(12px,0.9vw + 0.75vh,20px); font-weight:500; line-height:1.35; overflow-wrap:break-word; }
+#progress { position:fixed; left:0; right:0; bottom:40px; height:3px; display:none; background:rgba(255,255,255,0.08); }
+#progressFill { width:0; height:100%; background:rgba(255,255,255,0.35); }
+#menuCard { position:fixed; right:clamp(14px,2vw,28px); top:50%; transform:translateY(-50%); width:clamp(190px,18vw,320px); display:none; text-align:right; color:rgba(255,255,255,0.8); text-shadow:2px 2px 6px #000; font-size:calc(clamp(12px,0.9vw + 0.75vh,25px) - 6.67px); font-weight:500; line-height:1.35; border-right:2px solid rgba(255,255,255,0.35); padding-right:clamp(10px,1vw,16px); user-select:none; -webkit-user-select:none; pointer-events:none; }
+#menuTitle { font-size:0.8em; font-weight:700; letter-spacing:2px; color:rgba(255,255,255,0.6); padding-bottom:clamp(2px,0.5vh,6px); }
+#menuTitle:empty { display:none; }
+#menuCard .line { white-space:normal; overflow-wrap:break-word; padding:clamp(3px,0.6vh,8px) 0; }
+#menuCard .line + .line { border-top:1px solid rgba(255,255,255,0.12); }
 @media (max-aspect-ratio: 1/1) {
-  #menuCard {
-    right: auto;
-    left: 50%;
-    top: auto;
-    bottom: clamp(100px, 16vh, 170px);
-    transform: translateX(-50%);
-    width: min(60vw, 360px);
-    text-align: center;
-    border-right: none;
-    padding-right: 0;
-  }
+  #menuCard { right:auto; left:50%; top:auto; bottom:clamp(100px,16vh,170px); transform:translateX(-50%); width:min(60vw,360px); text-align:center; border-right:none; padding-right:0; }
 }
 </style>
 </head>
-
 <body>
-
 <div id="notices"></div>
-
-<div id="main">
-  <div id="clockArea">
-    <div id="clock"></div>
-    <div id="dayDate"></div>
-  </div>
-</div>
-
+<div id="main"><div id="clockArea"><div id="clock"></div><div id="dayDate"></div></div></div>
 <div id="lessonInfo">
   <div id="status">OKUL DIŞI</div>
   <div id="lesson"></div>
   <div id="teacher"></div>
   <div id="remaining"></div>
 </div>
-
 <div id="menuCard">
   <div id="menuTitle"></div>
-  <div class="line"></div>
-  <div class="line"></div>
-  <div class="line"></div>
-  <div class="line"></div>
+  <div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div>
 </div>
-
 <div id="footer">ÖTB</div>
 <div id="progress"><div id="progressFill"></div></div>
 
 <script>
-const schedule = {
-  1: [
-    ["09:00","09:40","İNGİLİZCE"],
-    ["09:50","10:30","İNGİLİZCE"],
-    ["10:40","11:20","BEDEN EĞİTİMİ"],
-    ["11:25","12:05","BEDEN EĞİTİMİ"],
-    ["12:45","13:25","DİN KÜLTÜRÜ"],
-    ["13:30","14:10","ALMANCA"],
-    ["14:15","14:55","ALMANCA"],
-    ["15:05","15:45","MATEMATİK"],
-    ["15:50","16:30","MATEMATİK"]
-  ],
-  2: [
-    ["09:00","09:40","ATÖLYE"],
-    ["09:50","10:30","ATÖLYE"],
-    ["10:40","11:20","ATÖLYE"],
-    ["11:25","12:05","ATÖLYE"],
-    ["12:45","13:25","ATÖLYE"],
-    ["13:30","14:10","ATÖLYE"],
-    ["14:15","14:55","ATÖLYE"],
-    ["15:05","15:45","ATÖLYE"],
-    ["15:50","16:30","SANAT EĞİTİMİ"]
-  ],
-  3: [
-    ["09:00","09:40","KİMYA"],
-    ["09:50","10:30","KİMYA"],
-    ["10:40","11:20","EDEBİYAT"],
-    ["11:25","12:05","EDEBİYAT"],
-    ["12:45","13:25","SENSÖRLER"],
-    ["13:30","14:10","SENSÖRLER"],
-    ["14:15","14:55","FİZİK"],
-    ["15:05","15:45","FİZİK"],
-    ["15:50","16:30","FELSEFE"]
-  ],
-  4: [
-    ["09:00","09:40","MODELLEME VE MONTAJ"],
-    ["09:50","10:30","MODELLEME VE MONTAJ"],
-    ["10:40","11:20","BİYOLOJİ"],
-    ["11:25","12:05","BİYOLOJİ"],
-    ["12:45","13:25","MATEMATİK"],
-    ["13:30","14:10","MATEMATİK"],
-    ["14:15","14:55","DİN KÜLTÜRÜ"],
-    ["15:05","15:45","COĞRAFYA"],
-    ["15:50","16:30","COĞRAFYA"]
-  ],
-  5: [
-    ["09:00","09:40","TARİH"],
-    ["09:50","10:30","TARİH"],
-    ["10:35","11:15","MATEMATİK"],
-    ["11:20","11:55","İNGİLİZCE"],
-    ["12:00","12:35","İNGİLİZCE"],
-    ["13:30","14:10","FELSEFE"],
-    ["14:15","14:55","EDEBİYAT"],
-    ["15:05","15:45","EDEBİYAT"],
-    ["15:50","16:30","REHBERLİK VE YÖNLENDİRME"]
-  ]
+/* DERS PROGRAMI */
+const times = ["09:00-09:40","09:50-10:30","10:40-11:20","11:25-12:05","12:45-13:25","13:30-14:10","14:15-14:55","15:05-15:45","15:50-16:30"];
+const fridayTimes = ["09:00-09:40","09:50-10:30","10:35-11:15","11:20-11:55","12:00-12:35","13:30-14:10","14:15-14:55","15:05-15:45","15:50-16:30"];
+const lessonNames = {
+  1: "İNGİLİZCE,İNGİLİZCE,BEDEN EĞİTİMİ,BEDEN EĞİTİMİ,DİN KÜLTÜRÜ,ALMANCA,ALMANCA,MATEMATİK,MATEMATİK",
+  2: "ATÖLYE,ATÖLYE,ATÖLYE,ATÖLYE,ATÖLYE,ATÖLYE,ATÖLYE,ATÖLYE,SANAT EĞİTİMİ",
+  3: "KİMYA,KİMYA,EDEBİYAT,EDEBİYAT,SENSÖRLER,SENSÖRLER,FİZİK,FİZİK,FELSEFE",
+  4: "MODELLEME VE MONTAJ,MODELLEME VE MONTAJ,BİYOLOJİ,BİYOLOJİ,MATEMATİK,MATEMATİK,DİN KÜLTÜRÜ,COĞRAFYA,COĞRAFYA",
+  5: "TARİH,TARİH,MATEMATİK,İNGİLİZCE,İNGİLİZCE,FELSEFE,EDEBİYAT,EDEBİYAT,REHBERLİK VE YÖNLENDİRME"
 };
+const schedule = {};
+Object.entries(lessonNames).forEach(([day, list]) => {
+  schedule[day] = list.split(",").map((name, i) =>
+    [...(day === "5" ? fridayTimes : times)[i].split("-"), name]);
+});
 
 const teachers = {
   "İNGİLİZCE": "Gülçin Coşkun Uysal",
@@ -369,300 +119,105 @@ const menu = {
 
 /* DOĞUM GÜNLERİ */
 const birthdays = {
-  "01-01": ["Tibet", "Betül"],
-  "01-04": ["Volkan Hoca"],
-  "01-19": ["Selim"],
-  "04-04": ["Yusuf"],
-  "04-16": ["Hacı"],
-  "04-23": ["Elif"],
-  "04-28": ["Mete"],
-  "05-24": ["Asya"],
-  "06-09": ["Alper"],
-  "06-20": ["Nida"],
-  "06-21": ["Gülçin Hoca"],
-  "07-06": ["Kuzey"],
-  "07-25": ["Enes"],
-  "08-06": ["Nurbanu"],
-  "08-15": ["Ömer"],
-  "08-16": ["Elçin Hoca"],
-  "11-08": ["Vedat"],
-  "12-05": ["Arda"]
+  "01-01": ["Tibet", "Betül"], "01-04": ["Volkan Hoca"], "01-19": ["Selim"], "04-04": ["Yusuf"],
+  "04-16": ["Hacı"], "04-23": ["Elif"], "04-28": ["Mete"], "05-24": ["Asya"], "06-09": ["Alper"],
+  "06-20": ["Nida"], "06-21": ["Gülçin Hoca"], "07-06": ["Kuzey"], "07-25": ["Enes"],
+  "08-06": ["Nurbanu"], "08-15": ["Ömer"], "08-16": ["Elçin Hoca"], "11-08": ["Vedat"], "12-05": ["Arda"]
 };
 
-/*
- * YILLIK ÖZEL GÜNLER
- * Tarihler AA-GG biçimindedir.
- * Millî günler, MEB belirli günleri ve
- * anlamlı uluslararası farkındalık günleri.
- */
-const yearlyDays = {
-
-  /* OCAK */
-  "01-01": ["Yeni yılınız kutlu olsun!"],
-  "01-04": ["Dünya Braille Günü"],
-  "01-10": ["Çalışan Gazeteciler Günü"],
-  "01-24": ["Uluslararası Eğitim Günü"],
-  "01-26": ["Uluslararası Temiz Enerji Günü"],
-  "01-27": ["Holokost Kurbanlarını Anma Günü"],
-
-  /* ŞUBAT */
-  "02-02": ["Dünya Sulak Alanlar Günü"],
-  "02-04": ["Dünya Kanser Günü"],
-  "02-10": ["Dünya Bakliyat Günü"],
-  "02-11": ["Bilimde Kadın ve Kız Çocukları Günü"],
-  "02-13": ["Dünya Radyo Günü"],
-  "02-20": ["Dünya Sosyal Adalet Günü"],
-  "02-21": ["Uluslararası Ana Dil Günü"],
-
-  /* MART */
-  "03-01": ["Yeşilay Haftası"],
-  "03-03": ["Dünya Yaban Hayatı Günü"],
-  "03-08": ["Dünya Kadınlar Günü"],
-  "03-12": ["İstiklal Marşı'nın Kabulü"],
-  "03-14": ["14 Mart Tıp Bayramı"],
-  "03-15": ["Dünya Tüketici Hakları Günü"],
-  "03-18": ["18 Mart Çanakkale Zaferi ve Şehitleri Anma Günü"],
-  "03-20": ["Uluslararası Mutluluk Günü"],
-  "03-21": ["Dünya Şiir Günü", "Dünya Ormancılık Günü"],
-  "03-22": ["Dünya Su Günü"],
-  "03-23": ["Dünya Meteoroloji Günü"],
-  "03-24": ["Dünya Tüberküloz Günü"],
-  "03-27": ["Dünya Tiyatro Günü"],
-  "03-30": ["Uluslararası Sıfır Atık Günü"],
-
-  /* NİSAN */
-  "04-02": ["Dünya Otizm Farkındalık Günü"],
-  "04-04": ["Dünya Sokak Hayvanları Günü"],
-  "04-07": ["Dünya Sağlık Günü"],
-  "04-15": ["Dünya Sanat Günü"],
-  "04-18": ["Uluslararası Anıtlar ve Sitler Günü"],
-  "04-21": ["Dünya Yaratıcılık ve Yenilikçilik Günü"],
-  "04-22": ["Dünya Günü"],
-  "04-23": ["23 Nisan Ulusal Egemenlik ve Çocuk Bayramı"],
-  "04-26": ["Dünya Fikrî Mülkiyet Günü"],
-  "04-29": ["Dünya Dans Günü"],
-
-  /* MAYIS */
-  "05-01": ["1 Mayıs Emek ve Dayanışma Günü"],
-  "05-03": ["Dünya Basın Özgürlüğü Günü"],
-  "05-04": ["Uluslararası İtfaiyeciler Günü"],
-  "05-05": ["Dünya Ebeler Günü"],
-  "05-08": ["İkinci Dünya Savaşı Kurbanlarını Anma Günü"],
-  "05-09": ["Avrupa Günü"],
-  "05-12": ["Dünya Hemşireler Günü"],
-  "05-15": ["Uluslararası Aile Günü"],
-  "05-18": ["Uluslararası Müzeler Günü"],
-  "05-20": ["Dünya Arı Günü"],
-  "05-21": ["Dünya Kültürel Çeşitlilik Günü"],
-  "05-22": ["Dünya Biyolojik Çeşitlilik Günü"],
-  "05-24": ["Avrupa Parklar Günü"],
-  "05-31": ["Dünya Tütünsüz Günü"],
-
-  /* HAZİRAN */
-  "06-05": ["Dünya Çevre Günü"],
-  "06-08": ["Dünya Okyanus Günü"],
-  "06-14": ["Dünya Gönüllü Kan Bağışçıları Günü"],
-  "06-15": ["Dünya Yaşlılara Yönelik Kötü Muamele Farkındalık Günü"],
-  "06-17": ["Dünya Çölleşme ve Kuraklıkla Mücadele Günü"],
-  "06-20": ["Dünya Mülteciler Günü"],
-  "06-21": ["Uluslararası Yoga Günü"],
-  "06-23": ["Birleşmiş Milletler Kamu Hizmeti Günü"],
-  "06-26": ["Uyuşturucu Kullanımı ve Kaçakçılığıyla Mücadele Günü"],
-  "06-29": ["Uluslararası Tropik Bölgeler Günü"],
-  "06-30": ["Uluslararası Asteroit Günü"],
-
-  /* TEMMUZ */
-  "07-11": ["Dünya Nüfus Günü"],
-  "07-15": ["15 Temmuz Demokrasi ve Millî Birlik Günü"],
-  "07-20": ["Uluslararası Ay Günü"],
-  "07-28": ["Dünya Hepatit Günü"],
-  "07-30": ["Dünya Dostluk Günü"],
-
-  /* AĞUSTOS */
-  "08-12": ["Uluslararası Gençlik Günü"],
-  "08-19": ["Dünya İnsani Yardım Günü"],
-  "08-30": ["30 Ağustos Zafer Bayramı"],
-
-  /* EYLÜL */
-  "09-05": ["Uluslararası Hayırseverlik Günü"],
-  "09-07": ["Uluslararası Temiz Hava Günü"],
-  "09-08": ["Uluslararası Okuryazarlık Günü"],
-  "09-16": ["Dünya Ozon Tabakasını Koruma Günü"],
-  "09-19": ["Gaziler Günü"],
-  "09-21": ["Uluslararası Barış Günü"],
-  "09-23": ["Uluslararası İşaret Dilleri Günü"],
-  "09-26": ["Türk Dil Bayramı"],
-  "09-27": ["Dünya Turizm Günü"],
-  "09-29": ["Dünya Kalp Günü"],
-  "09-30": ["Uluslararası Çeviri Günü"],
-
-  /* EKİM */
-  "10-01": ["Dünya Yaşlılar Günü"],
-  "10-02": ["Uluslararası Şiddetsizlik Günü"],
-  "10-04": ["Hayvanları Koruma Günü"],
-  "10-05": ["Dünya Öğretmenler Günü"],
-  "10-06": ["Dünya Habitat Günü"],
-  "10-09": ["Dünya Posta Günü"],
-  "10-10": ["Dünya Ruh Sağlığı Günü"],
-  "10-11": ["Dünya Kız Çocukları Günü"],
-  "10-13": ["Uluslararası Afet Risklerinin Azaltılması Günü"],
-  "10-15": ["Dünya Kadın Çiftçiler Günü"],
-  "10-16": ["Dünya Gıda Günü"],
-  "10-17": ["Dünya Yoksullukla Mücadele Günü"],
-  "10-24": ["Birleşmiş Milletler Günü"],
-  "10-27": ["Dünya Görsel-İşitsel Miras Günü"],
-  "10-29": ["29 Ekim Cumhuriyet Bayramı"],
-  "10-31": ["Dünya Şehirler Günü"],
-
-  /* KASIM */
-  "11-05": ["Dünya Tsunami Farkındalık Günü"],
-  "11-10": ["Atatürk'ü Anma Günü", "Atatürk Haftası"],
-  "11-12": ["Afet Eğitimi Hazırlık Günü"],
-  "11-14": ["Dünya Diyabet Günü"],
-  "11-16": ["Uluslararası Hoşgörü Günü"],
-  "11-19": ["Dünya Felsefe Günü", "Dünya Tuvalet Günü"],
-  "11-20": ["Dünya Çocuk Hakları Günü"],
-  "11-21": ["Dünya Televizyon Günü"],
-  "11-24": ["Öğretmenler Günü"],
-  "11-25": ["Kadına Yönelik Şiddete Karşı Uluslararası Mücadele Günü"],
-
-  /* ARALIK */
-  "12-01": ["Dünya AIDS Günü"],
-  "12-03": ["Dünya Engelliler Günü"],
-  "12-04": ["Dünya Madenciler Günü"],
-  "12-05": ["Dünya Gönüllüler Günü", "Türk Kadınına Seçme ve Seçilme Hakkının Verilişi"],
-  "12-07": ["Uluslararası Sivil Havacılık Günü"],
-  "12-09": ["Uluslararası Yolsuzlukla Mücadele Günü"],
-  "12-10": ["Dünya İnsan Hakları Günü"],
-  "12-11": ["Uluslararası Dağ Günü"],
-  "12-12": ["Uluslararası Evrensel Sağlık Kapsayıcılığı Günü"],
-  "12-15": ["Dünya Türk Dili Ailesi Günü"],
-  "12-17": ["Şeb-i Arus – Mevlânâ'yı Anma Günü"],
-  "12-18": ["Uluslararası Göçmenler Günü", "Dünya Arapça Günü"],
-  "12-20": ["Uluslararası İnsani Dayanışma Günü"],
-  "12-21": ["Kış Gündönümü"],
-  "12-27": ["Mehmet Akif Ersoy'u Anma Günü"]
+/* ÖZEL GÜNLER: "GG Ad", günler ";" ile, aynı gündeki iki olay "|" ile ayrılır */
+const dayList = {
+"01":"01 Yeni yılınız kutlu olsun!;02 Bilim Kurgu Günü;03 J.R.R. Tolkien'in Doğum Günü;04 Dünya Braille Günü;05 Adana'nın Kurtuluşu;06 Dünya Savaş Yetimleri Günü;07 Osmaniye'nin Kurtuluşu;08 Stephen Hawking'in Doğum Günü;09 İlk iPhone'un Tanıtılması (2007);10 Çalışan Gazeteciler Günü;11 Dünya Teşekkür Günü;12 Jack London'ın Doğum Günü;14 Dünya Mantık Günü;15 Wikipedia'nın Kuruluşu;17 Benjamin Franklin'in Doğum Günü;18 Montesquieu'nün Doğum Günü;19 James Watt'ın Doğum Günü;20 Ampère'in Doğum Günü;21 Dünya Sarılma Günü;22 Francis Bacon'ın Doğum Günü;23 Dünya El Yazısı Günü;24 Uluslararası Eğitim Günü;25 Robert Boyle'un Doğum Günü;26 Uluslararası Temiz Enerji Günü;27 Holokost Kurbanlarını Anma Günü;28 Veri Koruma Günü;29 Anton Çehov'un Doğum Günü;30 İhmal Edilen Tropikal Hastalıklar Günü;31 ABD'nin İlk Uydusu Explorer 1'in Fırlatılışı",
+"02":"02 Dünya Sulak Alanlar Günü;03 Felix Mendelssohn'un Doğum Günü;04 Dünya Kanser Günü;05 Atatürk İlkelerinin Anayasaya Girişi;06 6 Şubat Depremlerinde Kaybettiklerimizi Anma Günü;07 Charles Dickens'ın Doğum Günü;08 Jules Verne'in Doğum Günü;09 Sigarayı Bırakma Günü;10 Dünya Bakliyat Günü;11 Bilimde Kadın ve Kız Çocukları Günü;12 Kahramanmaraş'ın Kurtuluşu;13 Dünya Radyo Günü;14 Dünya Öykü Günü;15 Galileo Galilei'nin Doğum Günü;17 Dünya Kediler Günü;18 Plüton'un Keşfi;19 Kopernik'in Doğum Günü;20 Dünya Sosyal Adalet Günü;21 Uluslararası Ana Dil Günü;22 Dünya Düşünce Günü;23 Handel'in Doğum Günü;24 Steve Jobs'un Doğum Günü;25 Renoir'ın Doğum Günü;26 Victor Hugo'nun Doğum Günü;27 Dünya Sivil Toplum Günü;28 Nadir Hastalıklar Günü",
+"03":"01 Yeşilay Haftası;02 Smetana'nın Doğum Günü;03 Dünya Yaban Hayatı Günü;04 Dünya Mühendislik Günü;05 Mercator'un Doğum Günü;06 Michelangelo'nun Doğum Günü;07 Telefon Patentinin Alınışı;08 Dünya Kadınlar Günü;09 Yuri Gagarin'in Doğum Günü;10 İlk Telefon Görüşmesi;11 Douglas Adams'ın Doğum Günü;12 İstiklal Marşı'nın Kabulü;13 Uranüs'ün Keşfi;14 14 Mart Tıp Bayramı;15 Dünya Tüketici Hakları Günü;16 Georg Ohm'un Doğum Günü;17 Gottlieb Daimler'in Doğum Günü;18 18 Mart Çanakkale Zaferi ve Şehitleri Anma Günü;19 David Livingstone'un Doğum Günü;20 Uluslararası Mutluluk Günü;21 Dünya Şiir Günü|Dünya Ormancılık Günü;22 Dünya Su Günü;23 Dünya Meteoroloji Günü;24 Dünya Tüberküloz Günü;25 Tolkien Okuma Günü;26 Epilepsi Farkındalık Günü;27 Dünya Tiyatro Günü;28 Maksim Gorki'nin Doğum Günü;29 Dünya Piyano Günü;30 Uluslararası Sıfır Atık Günü;31 Eyfel Kulesi'nin Açılışı",
+"04":"01 1 Nisan Şaka Günü;02 Dünya Otizm Farkındalık Günü;03 İlk Cep Telefonu Görüşmesi;04 Dünya Sokak Hayvanları Günü;05 Avukatlar Günü;06 Dünya Spor Günü;07 Dünya Sağlık Günü;09 Mimar Sinan'ı Anma Günü;10 Polis Teşkilatı'nın Kuruluşu;11 Dünya Parkinson Günü;12 İnsanlı Uzay Uçuşu Günü;14 Dünya Kuantum Günü;15 Dünya Sanat Günü;16 Dünya Ses Günü;17 Köy Enstitüleri'nin Kuruluşu;18 Uluslararası Anıtlar ve Sitler Günü;20 Çince Dil Günü;21 Dünya Yaratıcılık ve Yenilikçilik Günü;22 Dünya Günü;23 23 Nisan Ulusal Egemenlik ve Çocuk Bayramı;24 Hubble Teleskobu'nun Fırlatılışı;25 DNA Günü;26 Dünya Fikrî Mülkiyet Günü;27 Dünya Grafik Tasarım Günü;28 İş Sağlığı ve Güvenliği Günü;29 Dünya Dans Günü;30 Dünya Caz Günü",
+"05":"01 1 Mayıs Emek ve Dayanışma Günü;02 Leonardo da Vinci'yi Anma Günü;03 Dünya Basın Özgürlüğü Günü;04 Uluslararası İtfaiyeciler Günü;05 Dünya Ebeler Günü;06 Hıdırellez;07 Çaykovski'nin Doğum Günü;08 İkinci Dünya Savaşı Kurbanlarını Anma Günü;09 Avrupa Günü;10 Dünya Argan Ağacı Günü;11 Salvador Dalí'nin Doğum Günü;12 Dünya Hemşireler Günü;14 Dünya Çiftçiler Günü;15 Uluslararası Aile Günü;16 Uluslararası Işık Günü;17 Dünya Telekomünikasyon Günü;18 Uluslararası Müzeler Günü;19 19 Mayıs Atatürk'ü Anma, Gençlik ve Spor Bayramı;20 Dünya Arı Günü;21 Dünya Kültürel Çeşitlilik Günü;22 Dünya Biyolojik Çeşitlilik Günü;23 Dünya Kaplumbağa Günü;24 Avrupa Parklar Günü;25 Havlu Günü;27 Golden Gate Köprüsü'nün Açılışı;29 İstanbul'un Fethi;30 Uluslararası Patates Günü;31 Dünya Tütünsüz Günü",
+"06":"01 Dünya Süt Günü;03 Dünya Bisiklet Günü;04 Saldırı Kurbanı Masum Çocuklar Günü;05 Dünya Çevre Günü;06 Rusça Dil Günü;07 Dünya Gıda Güvenliği Günü;08 Dünya Okyanus Günü;09 Uluslararası Arşivler Günü;10 Medeniyetler Arası Diyalog Günü;11 Uluslararası Oyun Günü;12 Çocuk İşçiliğiyle Mücadele Günü;14 Dünya Gönüllü Kan Bağışçıları Günü;15 Dünya Yaşlılara Yönelik Kötü Muamele Farkındalık Günü;16 Uzaya Çıkan İlk Kadın: Tereşkova (1963);17 Dünya Çölleşme ve Kuraklıkla Mücadele Günü;18 Sürdürülebilir Gastronomi Günü;19 Blaise Pascal'ın Doğum Günü;20 Dünya Mülteciler Günü;21 Uluslararası Yoga Günü;22 Amasya Genelgesi'nin Yayımlanışı;23 Birleşmiş Milletler Kamu Hizmeti Günü;24 Diplomaside Kadınlar Günü;25 Denizciler Günü;26 Uyuşturucu Kullanımı ve Kaçakçılığıyla Mücadele Günü;27 KOBİ Günü;28 Tau Günü;29 Uluslararası Tropik Bölgeler Günü;30 Uluslararası Asteroit Günü",
+"07":"01 Denizcilik ve Kabotaj Bayramı;02 Dünya UFO Günü;03 Plastik Poşetsiz Gün;04 Marie Curie'yi Anma Günü;05 Koyun Dolly'nin Doğumu;06 İlk Kuduz Aşısı Uygulaması;07 Dünya Çikolata Günü;08 Zeppelin'in Doğum Günü;10 Nikola Tesla'nın Doğum Günü;11 Dünya Nüfus Günü;12 Malala Günü;15 15 Temmuz Demokrasi ve Millî Birlik Günü;16 Apollo 11'in Fırlatılışı;17 Dünya Emoji Günü;18 Nelson Mandela Günü;20 Uluslararası Ay Günü;21 Ernest Hemingway'in Doğum Günü;22 Pi Yaklaşım Günü;23 Erzurum Kongresi;24 Gazeteciler ve Basın Bayramı;25 Boğulmayı Önleme Günü;26 Mangrov Ekosistemini Koruma Günü;28 Dünya Hepatit Günü;29 Dünya Kaplan Günü;30 Dünya Dostluk Günü;31 Dünya Korucular Günü",
+"08":"01 World Wide Web Günü;04 Louis Armstrong'un Doğum Günü;08 Dünya Kedi Günü;09 Dünya Yerli Halklar Günü;10 Dünya Aslan Günü;12 Uluslararası Gençlik Günü;13 Dünya Solaklar Günü;17 1999 Marmara Depremi'ni Anma Günü;19 Dünya İnsani Yardım Günü;20 Dünya Sivrisinek Günü;23 Köle Ticaretinin Kaldırılmasını Anma Günü;26 Büyük Taarruz'un Yıl Dönümü;29 Nükleer Denemelere Karşı Gün;30 30 Ağustos Zafer Bayramı",
+"09":"01 Dünya Barış Günü;02 Dünya Hindistan Cevizi Günü;04 Sivas Kongresi;05 Uluslararası Hayırseverlik Günü;07 Uluslararası Temiz Hava Günü;08 Uluslararası Okuryazarlık Günü;09 İzmir'in Kurtuluşu;12 Güney-Güney İş Birliği Günü;13 Programcılar Günü;15 Uluslararası Demokrasi Günü;16 Dünya Ozon Tabakasını Koruma Günü;17 Dünya Hasta Güvenliği Günü;18 Uluslararası Eşit Ücret Günü;19 Gaziler Günü;21 Uluslararası Barış Günü;22 Otomobilsiz Şehir Günü;23 Uluslararası İşaret Dilleri Günü;25 William Faulkner'ın Doğum Günü;26 Türk Dil Bayramı;27 Dünya Turizm Günü;28 Bilgiye Evrensel Erişim Günü;29 Dünya Kalp Günü;30 Uluslararası Çeviri Günü",
+"10":"01 Dünya Yaşlılar Günü;02 Uluslararası Şiddetsizlik Günü;04 Hayvanları Koruma Günü;05 Dünya Öğretmenler Günü;06 Dünya Habitat Günü;07 Dünya Pamuk Günü;09 Dünya Posta Günü;10 Dünya Ruh Sağlığı Günü;11 Dünya Kız Çocukları Günü;12 Dünya Artrit Günü;13 Uluslararası Afet Risklerinin Azaltılması Günü;14 Dünya Standartlar Günü;15 Dünya Kadın Çiftçiler Günü;16 Dünya Gıda Günü;17 Dünya Yoksullukla Mücadele Günü;19 Muhtarlar Günü;20 Dünya Osteoporoz Günü;21 Alfred Nobel'in Doğum Günü;23 Mol Günü;24 Birleşmiş Milletler Günü;25 Dünya Makarna Günü;27 Dünya Görsel-İşitsel Miras Günü;28 Dünya Animasyon Günü;29 29 Ekim Cumhuriyet Bayramı;31 Dünya Şehirler Günü",
+"11":"01 Harf İnkılabı;02 Gazetecilere Karşı Suçlarda Cezasızlığa Son Günü;04 UNESCO'nun Kuruluşu;05 Dünya Tsunami Farkındalık Günü;07 Marie Curie'nin Doğum Günü;08 Dünya Radyoloji Günü;09 Dünya Şehircilik Günü;10 Atatürk'ü Anma Günü|Atatürk Haftası;11 Millî Ağaçlandırma Günü;12 Afet Eğitimi Hazırlık Günü;13 Dünya İyilik Günü;14 Dünya Diyabet Günü;15 KKTC'nin Kuruluşu;16 Uluslararası Hoşgörü Günü;17 Dünya Prematüre Günü;19 Dünya Felsefe Günü|Dünya Tuvalet Günü;20 Dünya Çocuk Hakları Günü;21 Dünya Televizyon Günü;22 Diş Hekimliği Günü;23 Fibonacci Günü;24 Öğretmenler Günü;25 Kadına Yönelik Şiddete Karşı Uluslararası Mücadele Günü;26 Dünya Zeytin Ağacı Günü;30 Bilgisayar Güvenliği Günü",
+"12":"01 Dünya AIDS Günü;02 Köleliğin Kaldırılması Günü;03 Dünya Engelliler Günü;04 Dünya Madenciler Günü;05 Dünya Gönüllüler Günü|Türk Kadınına Seçme ve Seçilme Hakkının Verilişi;07 Uluslararası Sivil Havacılık Günü;09 Uluslararası Yolsuzlukla Mücadele Günü;10 Dünya İnsan Hakları Günü;11 Uluslararası Dağ Günü;12 Uluslararası Evrensel Sağlık Kapsayıcılığı Günü;14 Güney Kutbu'na İlk Ulaşım;15 Dünya Türk Dili Ailesi Günü;16 Beethoven'ın Doğum Günü;17 Şeb-i Arus – Mevlânâ'yı Anma Günü;18 Uluslararası Göçmenler Günü|Dünya Arapça Günü;20 Uluslararası İnsani Dayanışma Günü;21 Kış Gündönümü;22 Ramanujan'ın Doğum Günü;23 Kubilay'ı Anma Günü;24 James Joule'ün Doğum Günü;25 Gaziantep'in Kurtuluşu;26 Charles Babbage'ın Doğum Günü;27 Mehmet Akif Ersoy'u Anma Günü;28 Dünya Sinema Günü;30 Rudyard Kipling'in Doğum Günü;31 Yılın Son Günü"
 };
+const yearlyDays = {};
+Object.entries(dayList).forEach(([month, list]) => {
+  list.split(";").forEach(item => {
+    yearlyDays[month + "-" + item.slice(0, 2)] = item.slice(3).split("|");
+  });
+});
 
 /* DİNİ GÜNLER - 2027 */
 const religiousDays = {
-  "2027-01-04": ["Miraç Kandili"],
-  "2027-01-22": ["Berat Kandili"],
-  "2027-02-08": ["Ramazan ayının ilk günü"],
-  "2027-03-05": ["Kadir Gecesi"],
-  "2027-03-08": ["Ramazan Bayramı Arifesi"],
-  "2027-03-09": ["Ramazan Bayramı (1. Gün)"],
-  "2027-03-10": ["Ramazan Bayramı (2. Gün)"],
-  "2027-03-11": ["Ramazan Bayramı (3. Gün)"],
-  "2027-05-15": ["Kurban Bayramı Arifesi"],
-  "2027-05-16": ["Kurban Bayramı (1. Gün)"],
-  "2027-05-17": ["Kurban Bayramı (2. Gün)"],
-  "2027-05-18": ["Kurban Bayramı (3. Gün)"],
-  "2027-05-19": ["Kurban Bayramı (4. Gün)"],
-  "2027-08-13": ["Mevlid Kandili"],
-  "2027-12-02": ["Regaib Kandili"],
-  "2027-12-24": ["Miraç Kandili"]
+  "2027-01-04": ["Miraç Kandili"], "2027-01-22": ["Berat Kandili"],
+  "2027-02-08": ["Ramazan ayının ilk günü"], "2027-03-05": ["Kadir Gecesi"],
+  "2027-03-08": ["Ramazan Bayramı Arifesi"], "2027-03-09": ["Ramazan Bayramı (1. Gün)"],
+  "2027-03-10": ["Ramazan Bayramı (2. Gün)"], "2027-03-11": ["Ramazan Bayramı (3. Gün)"],
+  "2027-05-15": ["Kurban Bayramı Arifesi"], "2027-05-16": ["Kurban Bayramı (1. Gün)"],
+  "2027-05-17": ["Kurban Bayramı (2. Gün)"], "2027-05-18": ["Kurban Bayramı (3. Gün)"],
+  "2027-05-19": ["Kurban Bayramı (4. Gün)"], "2027-08-13": ["Mevlid Kandili"],
+  "2027-12-02": ["Regaib Kandili"], "2027-12-24": ["Miraç Kandili"]
 };
 
-const days = [
-  "PAZAR", "PAZARTESİ", "SALI", "ÇARŞAMBA",
-  "PERŞEMBE", "CUMA", "CUMARTESİ"
-];
-
-const months = [
-  "OCAK", "ŞUBAT", "MART", "NİSAN", "MAYIS", "HAZİRAN",
-  "TEMMUZ", "AĞUSTOS", "EYLÜL", "EKİM", "KASIM", "ARALIK"
-];
+const days = ["PAZAR","PAZARTESİ","SALI","ÇARŞAMBA","PERŞEMBE","CUMA","CUMARTESİ"];
+const months = ["OCAK","ŞUBAT","MART","NİSAN","MAYIS","HAZİRAN","TEMMUZ","AĞUSTOS","EYLÜL","EKİM","KASIM","ARALIK"];
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, "0");
 
 function toMinutes(value) {
-  const parts = value.split(":");
-  return Number(parts[0]) * 60 + Number(parts[1]);
+  const [h, m] = value.split(":").map(Number);
+  return h * 60 + m;
 }
 
 function remainingText(seconds) {
   seconds = Math.max(0, seconds);
-  const minutes = Math.floor(seconds / 60);
-  const secs = seconds % 60;
-
-  return "Kalan " +
-    String(minutes).padStart(2,"0") +
-    ":" +
-    String(secs).padStart(2,"0");
+  return "Kalan " + pad(Math.floor(seconds / 60)) + ":" + pad(seconds % 60);
 }
 
 function updateClockAndDate(now) {
-  const h = String(now.getHours()).padStart(2,"0");
-  const m = String(now.getMinutes()).padStart(2,"0");
-  const s = String(now.getSeconds()).padStart(2,"0");
+  $("clock").textContent = pad(now.getHours()) + ":" + pad(now.getMinutes()) + ":" + pad(now.getSeconds());
+  $("dayDate").textContent = days[now.getDay()] + " • " + pad(now.getDate()) + " " +
+    months[now.getMonth()] + " " + now.getFullYear();
+}
 
-  document.getElementById("clock").textContent = h + ":" + m + ":" + s;
-
-  document.getElementById("dayDate").textContent =
-    days[now.getDay()] + " • " +
-    String(now.getDate()).padStart(2,"0") + " " +
-    months[now.getMonth()] + " " +
-    now.getFullYear();
+function fade(element, className) {
+  element.classList.remove(className);
+  void element.offsetWidth;
+  element.classList.add(className);
 }
 
 let previousLessonState = "";
 
-function setLessonInfo(statusText, lessonText, teacherText, remainingTextValue, stateKey) {
-  const status = document.getElementById("status");
-  const lesson = document.getElementById("lesson");
-  const teacher = document.getElementById("teacher");
-  const remaining = document.getElementById("remaining");
-  const lessonInfo = document.getElementById("lessonInfo");
-
+function setLessonInfo(status, lesson, teacher, remaining, stateKey) {
   if (stateKey !== previousLessonState) {
-    lessonInfo.classList.remove("lesson-change");
-    void lessonInfo.offsetWidth;
-    lessonInfo.classList.add("lesson-change");
+    fade($("lessonInfo"), "lesson-change");
     previousLessonState = stateKey;
   }
-
-  status.textContent = statusText;
-  lesson.textContent = lessonText;
-  teacher.textContent = teacherText;
-  remaining.textContent = remainingTextValue;
+  $("status").textContent = status;
+  $("lesson").textContent = lesson;
+  $("teacher").textContent = teacher;
+  $("remaining").textContent = remaining;
 }
 
 function updateLesson(now) {
   const day = now.getDay();
-  const currentMinutes = now.getHours() * 60 + now.getMinutes();
-  const currentSeconds = now.getSeconds();
+  const current = now.getHours() * 60 + now.getMinutes();
+  const total = current * 60 + now.getSeconds();
+  const lessons = schedule[day];
+  const left = end => remainingText(end * 60 - total);
 
-  if (!schedule[day]) {
+  if (!lessons) {
     setLessonInfo("OKUL DIŞI", "", "", "", "okul-disi-" + day);
     return;
   }
 
-  const lessons = schedule[day];
-
-  if (day === 5 &&
-      currentMinutes >= 12 * 60 + 35 &&
-      currentMinutes < 13 * 60 + 30) {
-
-    const nowTotal = currentMinutes * 60 + currentSeconds;
-    const lunchEnd = (13 * 60 + 30) * 60;
-
-    setLessonInfo(
-      "ÖĞLE ARASI", "Allah Kabul Etsin", "",
-      remainingText(lunchEnd - nowTotal), "cuma-ogle-arasi"
-    );
+  if (day === 5 && current >= 12 * 60 + 35 && current < 13 * 60 + 30) {
+    setLessonInfo("ÖĞLE ARASI", "Allah Kabul Etsin", "", left(13 * 60 + 30), "cuma-ogle-arasi");
     return;
   }
 
-  if (day >= 1 && day <= 4 &&
-      currentMinutes >= 12 * 60 + 5 &&
-      currentMinutes < 12 * 60 + 45) {
-
-    const nowTotal = currentMinutes * 60 + currentSeconds;
-    const lunchEnd = (12 * 60 + 45) * 60;
-
-    setLessonInfo(
-      "ÖĞLE ARASI", "Afiyet Olsun", "",
-      remainingText(lunchEnd - nowTotal), "ogle-arasi-" + day
-    );
+  if (day <= 4 && current >= 12 * 60 + 5 && current < 12 * 60 + 45) {
+    setLessonInfo("ÖĞLE ARASI", "Afiyet Olsun", "", left(12 * 60 + 45), "ogle-arasi-" + day);
     return;
   }
 
@@ -671,31 +226,15 @@ function updateLesson(now) {
     const end = toMinutes(lessons[i][1]);
     const name = lessons[i][2];
 
-    if (currentMinutes >= start && currentMinutes < end) {
-      const nowTotal = currentMinutes * 60 + currentSeconds;
-      const endTotal = end * 60;
-      const teacherName = teachers[name] || "";
-
-      setLessonInfo(
-        (i + 1) + ". DERS", name, teacherName,
-        remainingText(endTotal - nowTotal),
-        "ders-" + day + "-" + i
-      );
+    if (current >= start && current < end) {
+      setLessonInfo((i + 1) + ". DERS", name, teachers[name] || "", left(end), "ders-" + day + "-" + i);
       return;
     }
 
     if (i < lessons.length - 1) {
-      const nextStart = toMinutes(lessons[i + 1][0]);
-
-      if (currentMinutes >= end && currentMinutes < nextStart) {
-        const nowTotal = currentMinutes * 60 + currentSeconds;
-        const nextTotal = nextStart * 60;
-
-        setLessonInfo(
-          "TENEFFÜS", "Sonraki: " + lessons[i + 1][2], "",
-          remainingText(nextTotal - nowTotal),
-          "teneffus-" + day + "-" + i
-        );
+      const next = toMinutes(lessons[i + 1][0]);
+      if (current >= end && current < next) {
+        setLessonInfo("TENEFFÜS", "Sonraki: " + lessons[i + 1][2], "", left(next), "teneffus-" + day + "-" + i);
         return;
       }
     }
@@ -705,87 +244,59 @@ function updateLesson(now) {
 }
 
 function updateProgress(now) {
-  const bar = document.getElementById("progress");
-  const fill = document.getElementById("progressFill");
+  const bar = $("progress");
   const lessons = schedule[now.getDay()];
-
-  const seconds = now.getHours() * 3600 +
-    now.getMinutes() * 60 + now.getSeconds();
+  const seconds = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
 
   if (lessons) {
     const points = [];
-
-    lessons.forEach(l => {
-      points.push(toMinutes(l[0]) * 60, toMinutes(l[1]) * 60);
-    });
+    lessons.forEach(l => points.push(toMinutes(l[0]) * 60, toMinutes(l[1]) * 60));
 
     for (let i = 0; i < points.length - 1; i++) {
       if (seconds >= points[i] && seconds < points[i + 1]) {
-        const ratio = (seconds - points[i]) /
-          (points[i + 1] - points[i]);
-
         bar.style.display = "block";
-        fill.style.width = (ratio * 100) + "%";
+        $("progressFill").style.width = ((seconds - points[i]) / (points[i + 1] - points[i]) * 100) + "%";
         return;
       }
     }
   }
-
   bar.style.display = "none";
 }
 
 function dateKey(date) {
-  return date.getFullYear() + "-" +
-    String(date.getMonth() + 1).padStart(2, "0") + "-" +
-    String(date.getDate()).padStart(2, "0");
+  return date.getFullYear() + "-" + pad(date.getMonth() + 1) + "-" + pad(date.getDate());
 }
 
 function possessive(name) {
   const lower = name.toLocaleLowerCase("tr-TR");
   const vowels = lower.match(/[aeıioöuü]/g);
   const last = vowels ? vowels[vowels.length - 1] : "e";
-
-  const suffixVowel = {
-    a: "ı", "ı": "ı",
-    e: "i", i: "i",
-    o: "u", u: "u",
-    "ö": "ü", "ü": "ü"
-  }[last];
-
+  const suffix = { a:"ı", "ı":"ı", e:"i", i:"i", o:"u", u:"u", "ö":"ü", "ü":"ü" }[last];
   const buffer = /[aeıioöuü]$/.test(lower) ? "n" : "";
+  return name + "'" + buffer + suffix + "n";
+}
 
-  return name + "'" + buffer + suffixVowel + "n";
+/* İki kişi: "Tibet ve Betül'ün" */
+function joinedBirthday(prefix, names) {
+  const parts = names.slice();
+  const last = possessive(parts.pop());
+  const all = parts.length ? parts.join(", ") + " ve " + last : last;
+  return prefix + " " + all + " doğum günü.";
 }
 
 function noticeLines(now) {
   const today = dateKey(now);
-  const tomorrowDate = new Date(now);
-  tomorrowDate.setDate(tomorrowDate.getDate() + 1);
-  const tomorrow = dateKey(tomorrowDate);
-
-  const lines = [];
-
-  lines.push(...(yearlyDays[today.slice(5)] || []));
-  lines.push(...(religiousDays[today] || []));
-
+  const md = today.slice(5);
+  const lines = [...(yearlyDays[md] || []), ...(religiousDays[today] || [])];
   const month = now.getMonth();
   const date = now.getDate();
 
-  if (now.getDay() === 0 && month === 4 && date >= 8 && date <= 14) {
-    lines.push("Anneler Günü");
-  }
+  if (now.getDay() === 0 && month === 4 && date >= 8 && date <= 14) lines.push("Anneler Günü");
+  if (now.getDay() === 0 && month === 5 && date >= 15 && date <= 21) lines.push("Babalar Günü");
+  if (birthdays[md]) lines.push(joinedBirthday("Bugün", birthdays[md]));
 
-  if (now.getDay() === 0 && month === 5 && date >= 15 && date <= 21) {
-    lines.push("Babalar Günü");
-  }
-
-  (birthdays[today.slice(5)] || []).forEach(name => {
-    lines.push("Bugün " + possessive(name) + " doğum günü.");
-  });
-
-  (birthdays[tomorrow.slice(5)] || []).forEach(name => {
-    lines.push("Yarın " + possessive(name) + " doğum günü.");
-  });
+  /* "Yarın" yazısı yalnızca 31 Aralık'ta */
+  if (md === "12-31") lines.push(joinedBirthday("Yarın", birthdays["01-01"]));
 
   return lines;
 }
@@ -793,20 +304,12 @@ function noticeLines(now) {
 let lastNoticeState = "";
 
 function updateNotices(now) {
-  const box = document.getElementById("notices");
-  const card = document.getElementById("menuCard");
+  const box = $("notices");
+  const card = $("menuCard");
   const lines = noticeLines(now);
-
-  const state = [
-    lines.join("|"),
-    window.innerWidth,
-    window.innerHeight,
-    card.style.display,
-    card.offsetHeight
-  ].join("#");
+  const state = [lines.join("|"), window.innerWidth, window.innerHeight, card.style.display, card.offsetHeight].join("#");
 
   if (state === lastNoticeState) return;
-
   lastNoticeState = state;
   box.textContent = "";
 
@@ -817,19 +320,14 @@ function updateNotices(now) {
   });
 
   box.style.fontSize = "";
-
   if (lines.length === 0) return;
 
-  let limit = document.getElementById("clock")
-    .getBoundingClientRect().top - 8;
+  let limit = $("clock").getBoundingClientRect().top - 8;
 
   if (card.style.display === "block") {
     const c = card.getBoundingClientRect();
     const b = box.getBoundingClientRect();
-
-    if (c.left < b.right && c.right > b.left) {
-      limit = Math.min(limit, c.top - 8);
-    }
+    if (c.left < b.right && c.right > b.left) limit = Math.min(limit, c.top - 8);
   }
 
   let size = parseFloat(getComputedStyle(box).fontSize);
@@ -842,63 +340,42 @@ function updateNotices(now) {
 
 function menuTarget(now) {
   const day = now.getDay();
-  const currentMinutes = now.getHours() * 60 + now.getMinutes();
-
-  const switchTime = day === 5 ? 13 * 60 + 20 : 12 * 60 + 35;
-  const afterSwitch = currentMinutes >= switchTime;
-
+  const current = now.getHours() * 60 + now.getMinutes();
+  const afterSwitch = current >= (day === 5 ? 13 * 60 + 20 : 12 * 60 + 35);
   const target = new Date(now);
+  let add = 0, label = "";
 
-  if (day === 0) {
-    target.setDate(target.getDate() + 1);
-    return { date: target, label: "YARIN" };
-  }
+  if (day === 0) { add = 1; label = "YARIN"; }
+  else if (day === 6) { add = 2; label = "PAZARTESİ"; }
+  else if (day === 5 && afterSwitch) { add = 3; label = "PAZARTESİ"; }
+  else if (afterSwitch) { add = 1; label = "YARIN"; }
 
-  if (day === 6) {
-    target.setDate(target.getDate() + 2);
-    return { date: target, label: "PAZARTESİ" };
-  }
-
-  if (day === 5 && afterSwitch) {
-    target.setDate(target.getDate() + 3);
-    return { date: target, label: "PAZARTESİ" };
-  }
-
-  if (afterSwitch) {
-    target.setDate(target.getDate() + 1);
-    return { date: target, label: "YARIN" };
-  }
-
-  return { date: target, label: "" };
+  target.setDate(target.getDate() + add);
+  return { date: target, label: label };
 }
 
 function cleanMeal(text) {
-  const noNotes = text
+  const titled = text
     .replace(/\s*\([^)]*\)/g, "")
     .replace(/\s+/g, " ")
-    .trim();
-
-  const titled = noNotes
+    .trim()
     .toLocaleLowerCase("tr-TR")
     .split(" ")
     .map(word => word.charAt(0).toLocaleUpperCase("tr-TR") + word.slice(1))
     .join(" ");
-
   const max = 28;
 
   if (titled.length <= max) return titled;
 
   const cut = titled.slice(0, max);
   const lastSpace = cut.lastIndexOf(" ");
-
   return (lastSpace > 10 ? cut.slice(0, lastSpace) : cut).trim() + "…";
 }
 
 let lastMenuKey = "";
 
 function updateMenu(now) {
-  const card = document.getElementById("menuCard");
-  const title = document.getElementById("menuTitle");
+  const card = $("menuCard");
   const target = menuTarget(now);
   const key = dateKey(target.date);
   const items = menu[key];
@@ -909,29 +386,21 @@ function updateMenu(now) {
     return;
   }
 
-  title.textContent = target.label;
-
-  const lines = card.querySelectorAll(".line");
-
-  for (let i = 0; i < lines.length; i++) {
-    lines[i].textContent = items[i] ? cleanMeal(items[i]) : "";
-  }
-
+  $("menuTitle").textContent = target.label;
+  card.querySelectorAll(".line").forEach((line, i) => {
+    line.textContent = items[i] ? cleanMeal(items[i]) : "";
+  });
   card.style.display = "block";
 
   const stateKey = key + "|" + target.label;
-
   if (stateKey !== lastMenuKey) {
-    card.classList.remove("menu-change");
-    void card.offsetWidth;
-    card.classList.add("menu-change");
+    fade(card, "menu-change");
     lastMenuKey = stateKey;
   }
 }
 
 function update() {
   const now = new Date();
-
   updateClockAndDate(now);
   updateLesson(now);
   updateProgress(now);
@@ -940,15 +409,12 @@ function update() {
 }
 
 update();
-
 setInterval(update, 1000);
-
 window.addEventListener("resize", update);
 
 ["contextmenu", "selectstart", "dragstart", "copy", "cut"].forEach(type => {
   document.addEventListener(type, e => e.preventDefault(), true);
 });
 </script>
-
 </body>
 </html>
